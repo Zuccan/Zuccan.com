@@ -154,17 +154,19 @@
   width: 40px;
   height: 40px;
   background: var(--zuccano-foreground, #0a0a0a);
+  color: var(--zuccano-background, #ffffff);
   align-items: center;
   justify-content: center;
   cursor: pointer;
   border: none;
   flex-shrink: 0;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .header-menu-btn:hover,
 .header-menu-btn:focus-visible {
   background-color: var(--zuccano-accent, #FF0000);
+  color: #ffffff;
   outline: 2px solid var(--zuccano-foreground, #0a0a0a);
   outline-offset: 2px;
 }
@@ -181,7 +183,7 @@
   display: block;
   width: 18px;
   height: 2px;
-  background: #ffffff;
+  background: currentColor;
 }
 
 /* Mobile Navigation Drawer */

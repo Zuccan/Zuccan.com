@@ -14,18 +14,16 @@ export const Hero = () => {
     cornerStepSize: 32,
   });
 
-  const [reducedMotion, setReducedMotion] = useState(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return false;
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  });
+  const [isMobileViewport, setIsMobileViewport] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 768 : false
+  );
 
-  // Listen for live prefers-reduced-motion changes
+  // Listen for live viewport width changes (mobile < 768px disables non-gate animations)
   useEffect(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return;
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const onChange = (e) => setReducedMotion(e.matches);
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
+    if (typeof window === 'undefined') return;
+    const onResize = () => setIsMobileViewport(window.innerWidth < 768);
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => window.removeEventListener('resize', onResize);
   }, []);
 
   const handleBudgetChange = useCallback((budget) => {
@@ -43,9 +41,10 @@ export const Hero = () => {
     });
   }, []);
 
-  // Coordinated hero entrance timeline powered by Anime.js
+  // Coordinated hero entrance timeline powered by Anime.js (desktop/tablet only; mobile keeps only Pixel Gate scroll motion)
   useEffect(() => {
     if (!heroRef.current) return;
+    if (isMobileViewport) return;
     const root = heroRef.current;
 
     const gateTR = root.querySelector('[data-pixel-gate-enter="tr"]');
@@ -180,7 +179,7 @@ export const Hero = () => {
         tl.pause();
       }
     };
-  }, [reducedMotion]);
+  }, [isMobileViewport]);
 
   const handleScrollDown = () => {
     if (window.innerWidth >= 960) {
@@ -202,11 +201,11 @@ export const Hero = () => {
       {/* Responsive Adaptive Pixel Universe Background */}
       <AdaptivePixelField
         heroRef={heroRef}
-        reducedMotion={false}
+        reducedMotion={isMobileViewport}
         onBudgetChange={handleBudgetChange}
       />
 
-      {/* Signature Pixel Gate Corner Motion System */}
+      {/* Signature Pixel Gate Corner Motion System (kept active on both desktop & phone) */}
       <PixelGate
         heroRef={heroRef}
         stepSize={gateConfig.cornerStepSize}
@@ -216,9 +215,9 @@ export const Hero = () => {
 
       {/* Unified Centered Editorial Composition */}
       <div className="hero-stage">
-        <HeroWordmark reducedMotion={false} />
+        <HeroWordmark reducedMotion={isMobileViewport} />
         <HeroDescription />
-        <ExploreProductsLink reducedMotion={false} />
+        <ExploreProductsLink reducedMotion={isMobileViewport} />
       </div>
 
       {/* Bottom Scroll Control */}

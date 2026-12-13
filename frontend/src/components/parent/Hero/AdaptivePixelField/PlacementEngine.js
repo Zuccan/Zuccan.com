@@ -58,8 +58,8 @@ export function getResponsiveBudget(width, height) {
       unit: 6,
       maxMotifs: 2,
       maxFlowers: 0,
-      showCornerSteps: false,
-      cornerStepSize: 12,
+      showCornerSteps: true,
+      cornerStepSize: 18,
     };
   }
   if (width < 768) {
@@ -68,8 +68,8 @@ export function getResponsiveBudget(width, height) {
       unit: 6.5,
       maxMotifs: 3,
       maxFlowers: 0,
-      showCornerSteps: height >= 640,
-      cornerStepSize: 16,
+      showCornerSteps: true,
+      cornerStepSize: 20,
     };
   }
   if (width < 1024) {

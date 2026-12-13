@@ -396,45 +396,86 @@
   transform: translate3d(-3px, -2px, 0);
 }
 
-/* ── RESPONSIVE (TABLET & MOBILE) ────────────────────────────── */
+/* ── RESPONSIVE (TABLET & MOBILE ONLY — DESKTOP UNTOUCHED) ───── */
 @media (max-width: 959px) {
   .zuccano-contact-section {
     height: auto;
-    min-height: 86svh;
-    padding-top: 84px;
+    min-height: 76svh;
+    padding-top: 72px;
     padding-bottom: max(24px, env(safe-area-inset-bottom));
   }
 
+  .contact-plus-grid {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'%3E%3Cpath d='M17 14v6M14 17h6' stroke='%23080808' stroke-opacity='0.11' stroke-width='1' stroke-linecap='square'/%3E%3C/svg%3E");
+    background-size: 34px 34px;
+    mask-image: none;
+    -webkit-mask-image: none;
+    opacity: 0.65;
+  }
+
+  [data-theme='dark'] .contact-plus-grid {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'%3E%3Cpath d='M17 14v6M14 17h6' stroke='%23ffffff' stroke-opacity='0.12' stroke-width='1' stroke-linecap='square'/%3E%3C/svg%3E");
+  }
+
   .contact-stage {
-    padding: 48px 20px 56px;
+    justify-content: center;
+    padding: 36px 14px 44px;
   }
 
   .contact-center-block {
-    width: 94vw;
-    margin-bottom: 40px;
+    width: 96vw;
+    margin-bottom: 52px;
   }
 
   .contact-email-foreground {
     position: absolute;
-    top: 56%;
+    left: 50%;
+    top: 58%;
+    transform: translate(-50%, -50%);
     flex-direction: column;
-    gap: 12px;
+    align-items: center;
+    gap: 0;
   }
 
   .contact-email-link {
-    font-size: clamp(22px, 6.2vw, 42px);
+    font-size: clamp(21px, 6.2vw, 38px);
+    gap: 8px;
+    padding-bottom: 6px;
   }
 
   .contact-email-arrow {
-    width: clamp(18px, 4.8vw, 32px);
-    height: clamp(18px, 4.8vw, 32px);
+    width: clamp(18px, 5vw, 28px);
+    height: clamp(18px, 5vw, 28px);
+  }
+
+  .contact-email-underline-track {
+    height: 2.5px;
+  }
+
+  /* Place copy button cleanly beneath the ZUCCANO wordmark so it never overlaps the letters */
+  .contact-copy-btn {
+    position: absolute;
+    top: calc(100% + 26px);
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0.65;
+    padding: 6px 10px;
+  }
+
+  .contact-socials {
+    margin-top: 12px;
+    gap: 32px;
+  }
+
+  .contact-social-link {
+    font-size: 14px;
   }
 
   .contact-bottom-bar {
     grid-template-columns: 1fr;
-    gap: 14px;
+    gap: 12px;
     justify-items: center;
-    padding: 0 20px 12px;
+    padding: 12px 20px 10px;
   }
 
   .contact-section-indicator,

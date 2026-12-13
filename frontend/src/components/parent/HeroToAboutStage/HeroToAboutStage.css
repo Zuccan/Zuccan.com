@@ -140,12 +140,41 @@
     height: auto;
   }
 
+  .stage-hero-layer,
   .stage-about-layer,
   .stage-product-layer,
   .stage-contact-layer {
     opacity: 1 !important;
     visibility: visible !important;
     pointer-events: auto !important;
+  }
+
+  .hero-to-about-sticky [data-hero-description],
+  .hero-to-about-sticky [data-hero-cta],
+  .hero-to-about-sticky [data-hero-footer-bar],
+  .hero-to-about-sticky [data-wordmark-letter],
+  .hero-to-about-sticky #letter-o,
+  .hero-to-about-sticky [data-about-headline],
+  .hero-to-about-sticky [data-about-desc],
+  .hero-to-about-sticky [data-about-caption],
+  .hero-to-about-sticky [data-about-bottom-bar],
+  .hero-to-about-sticky [data-ring-neutral],
+  .hero-to-about-sticky [data-ring-red],
+  .hero-to-about-sticky [data-product-headline],
+  .hero-to-about-sticky [data-product-desc],
+  .hero-to-about-sticky [data-product-cta],
+  .hero-to-about-sticky [data-product-bottom-bar],
+  .hero-to-about-sticky [data-product-ring-wrap],
+  .hero-to-about-sticky [data-contact-wordmark-neutral],
+  .hero-to-about-sticky [data-contact-wordmark-red-o],
+  .hero-to-about-sticky [data-contact-wordmark-detached],
+  .hero-to-about-sticky [data-contact-email-wrap],
+  .hero-to-about-sticky [data-contact-underline],
+  .hero-to-about-sticky [data-contact-socials],
+  .hero-to-about-sticky [data-contact-bottom-bar] {
+    opacity: 1 !important;
+    visibility: visible !important;
+    clip-path: none !important;
   }
 
   .stage-gravity-canvas,

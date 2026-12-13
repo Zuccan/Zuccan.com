@@ -381,7 +381,7 @@
   }
 
   .pixel-gate-clip-tr {
-    top: 58px;
+    top: 62px;
   }
 
   .hero-stage {
@@ -414,6 +414,11 @@
   .hero-index-bar {
     width: 18px;
     height: 3px;
+  }
+
+  .hero-desc-cursor {
+    animation: none;
+    opacity: 1;
   }
 }
 

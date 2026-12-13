@@ -2,7 +2,6 @@ import React from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { Navbar } from '../components/common/Navbar/Navbar';
 import { Footer } from '../components/common/Footer/Footer';
-import { MobileRestrictionOverlay } from '../components/common/MobileRestrictionOverlay/MobileRestrictionOverlay';
 import { useLocomotive } from '../hooks/useLocomotive';
 import { useAutoFullscreen } from '../hooks/useAutoFullscreen';
 
@@ -22,9 +21,6 @@ export const MainLayout = () => {
 
   return (
     <div className="zuccano-app-root">
-      {/* Mobile-Only Phone Access Restricted Screen (Hidden on Desktop) */}
-      <MobileRestrictionOverlay />
-
       {/* Global Navbar */}
       <Navbar />
 

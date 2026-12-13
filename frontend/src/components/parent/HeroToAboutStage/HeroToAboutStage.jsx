@@ -134,11 +134,34 @@ export const HeroToAboutStage = () => {
 
     if (!trackEl || !stickyEl || !canvasEl || !morphEl || !portalLayerEl || !phoneShellEl) return;
 
-    if (window.innerWidth < 960) {
-      setRingsInteractive(true);
+    if (isMobileStack || window.innerWidth < 960) {
+      setRingsInteractive(false);
       setProductInteractive(true);
-      setContactInteractive(true);
+      setContactInteractive(false);
       setPhoneChromeProgress(1);
+
+      // Clear any desktop inline styles if user resized from desktop to mobile
+      const clearSelectors = [
+        '.stage-hero-layer', '.stage-about-layer', '.stage-product-layer', '.stage-contact-layer',
+        '.hero-wordmark-wrap', '[data-hero-description]', '[data-hero-cta]', '[data-hero-footer-bar]',
+        '[data-wordmark-letter]', '#letter-o', '.pixel-gate-layer',
+        '[data-about-headline]', '[data-about-desc]', '[data-about-caption]', '[data-about-bottom-bar]',
+        '[data-ring-neutral]', '[data-ring-red]', '.ring-detached-neutral', '.ring-detached-red',
+        '[data-product-headline]', '[data-product-desc]', '[data-product-cta]', '[data-product-bottom-bar]', '[data-product-ring-wrap]',
+        '[data-contact-wordmark-neutral]', '[data-contact-wordmark-red-o]', '[data-contact-wordmark-detached]',
+        '[data-contact-email-wrap]', '[data-contact-underline]', '[data-contact-socials]', '[data-contact-bottom-bar]',
+      ];
+      clearSelectors.forEach((sel) => {
+        stickyEl.querySelectorAll(sel).forEach((el) => {
+          el.style.opacity = '';
+          el.style.visibility = '';
+          el.style.transform = '';
+          el.style.clipPath = '';
+          el.style.pointerEvents = '';
+        });
+      });
+      const heroField = stickyEl.querySelector('.adaptive-pixel-field');
+      if (heroField) heroField.classList.remove('is-disassembled');
       return;
     }
 
@@ -924,7 +947,7 @@ export const HeroToAboutStage = () => {
       themeObserver.disconnect();
       ro.disconnect();
     };
-  }, [handleRestartLoop]);
+  }, [handleRestartLoop, isMobileStack]);
 
   return (
     <div ref={trackRef} className="hero-to-about-track">

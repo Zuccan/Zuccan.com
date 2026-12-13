@@ -228,7 +228,7 @@ export const Navbar = () => {
                 onClick={closeMenu}
                 aria-label="Close navigation menu"
               >
-                <X size={20} color="#ffffff" />
+                <X size={20} />
               </button>
             </div>
 
