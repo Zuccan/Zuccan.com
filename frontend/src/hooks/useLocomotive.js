@@ -17,6 +17,8 @@ export const useLocomotive = () => {
       infinite: false,
     });
 
+    window.__zuccanoLenis = lenis;
+
     function raf(time) {
       lenis.raf(time);
       requestAnimationFrame(raf);
@@ -26,6 +28,9 @@ export const useLocomotive = () => {
 
     return () => {
       cancelAnimationFrame(animId);
+      if (window.__zuccanoLenis === lenis) {
+        window.__zuccanoLenis = null;
+      }
       lenis.destroy();
     };
   }, []);

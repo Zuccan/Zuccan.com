@@ -9,7 +9,14 @@ export const MainLayout = () => {
   // Initialize smooth scroll engine (Locomotive / Lenis)
   useLocomotive();
   const location = useLocation();
-  const isCustomLayout = location.pathname.startsWith('/customers') || location.pathname.startsWith('/b2c') || location.pathname.startsWith('/products');
+  const isHomeRoute =
+    location.pathname === '/' ||
+    location.pathname === '/home' ||
+    location.pathname === '/corporate-home';
+  const isCustomLayout =
+    location.pathname.startsWith('/customers') ||
+    location.pathname.startsWith('/b2c') ||
+    location.pathname.startsWith('/products');
 
   return (
     <div className="zuccano-app-root">
@@ -24,8 +31,8 @@ export const MainLayout = () => {
         <Outlet />
       </main>
 
-      {/* Corporate Group Footer (hidden on standalone B2C and Products pages) */}
-      {!isCustomLayout && <Footer />}
+      {/* Corporate Group Footer (hidden on homepage where Section 4 Contact acts as the editorial footer, and on standalone B2C/Products pages) */}
+      {!isCustomLayout && !isHomeRoute && <Footer />}
     </div>
   );
 };

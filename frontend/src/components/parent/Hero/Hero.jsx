@@ -1,11 +1,192 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { ArrowUpRight, ArrowDown } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import React, { useEffect, useRef, useState, useCallback } from 'react';
+import { createTimeline, stagger } from 'animejs';
+import { HeroWordmark } from './HeroWordmark';
+import { HeroDescription } from './HeroDescription';
+import { ExploreProductsLink } from './ExploreProductsLink';
+import { PixelGate } from './PixelGate';
+import { AdaptivePixelField } from './AdaptivePixelField/AdaptivePixelField';
 import './Hero.css';
 
 export const Hero = () => {
+  const heroRef = useRef(null);
+  const [gateConfig, setGateConfig] = useState({
+    showCornerSteps: true,
+    cornerStepSize: 32,
+  });
+
+  const [reducedMotion, setReducedMotion] = useState(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return false;
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  });
+
+  // Listen for live prefers-reduced-motion changes
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const onChange = (e) => setReducedMotion(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  const handleBudgetChange = useCallback((budget) => {
+    setGateConfig((prev) => {
+      if (
+        prev.showCornerSteps === budget.showCornerSteps &&
+        prev.cornerStepSize === budget.cornerStepSize
+      ) {
+        return prev;
+      }
+      return {
+        showCornerSteps: budget.showCornerSteps,
+        cornerStepSize: budget.cornerStepSize,
+      };
+    });
+  }, []);
+
+  // Coordinated hero entrance timeline powered by Anime.js
+  useEffect(() => {
+    if (!heroRef.current) return;
+    const root = heroRef.current;
+
+    const gateTR = root.querySelector('[data-pixel-gate-enter="tr"]');
+    const gateBL = root.querySelector('[data-pixel-gate-enter="bl"]');
+    const letters = root.querySelectorAll('[data-wordmark-letter]');
+    const redO = root.querySelector('[data-wordmark-red-o]');
+    const descChars = root.querySelectorAll('[data-desc-char]');
+    const leftBracket = root.querySelector('[data-cta-bracket-left]');
+    const rightBracket = root.querySelector('[data-cta-bracket-right]');
+    const ctaWrap = root.querySelector('[data-hero-cta]');
+    const footerBar = root.querySelector('[data-hero-footer-bar]');
+
+    const tl = createTimeline({
+      defaults: {
+        ease: 'out(4)',
+      },
+    });
+
+    // 1. Pixel Gate vertical entrance (no rotation, no distortion, clipped inside gate containers)
+    if (gateTR) {
+      tl.add(
+        gateTR,
+        {
+          translateY: ['-105%', '0%'],
+          duration: 620,
+        },
+        100
+      );
+    }
+
+    if (gateBL) {
+      tl.add(
+        gateBL,
+        {
+          translateY: ['105%', '0%'],
+          duration: 620,
+        },
+        100
+      );
+    }
+
+    // 2. Custom SVG Wordmark letter-by-letter pixel reveal
+    if (letters.length) {
+      tl.add(
+        letters,
+        {
+          opacity: [0, 1],
+          duration: 380,
+          delay: stagger(55),
+          ease: 'out(3)',
+        },
+        200
+      );
+    }
+
+    if (redO) {
+      tl.add(
+        redO,
+        {
+          scale: [0.84, 1],
+          opacity: [0, 1],
+          duration: 420,
+          ease: 'out(3)',
+        },
+        520
+      );
+    }
+
+    // 3. Description one-time typing-style reveal
+    if (descChars.length) {
+      tl.add(
+        descChars,
+        {
+          opacity: [0, 1],
+          duration: 40,
+          delay: stagger(18),
+          ease: 'linear',
+        },
+        560
+      );
+    }
+
+    // 4. CTA brackets and arrow settle
+    if (ctaWrap) {
+      tl.add(
+        ctaWrap,
+        {
+          opacity: [0, 1],
+          duration: 340,
+          ease: 'out(3)',
+        },
+        800
+      );
+    }
+
+    if (leftBracket && rightBracket) {
+      tl.add(
+        leftBracket,
+        {
+          translateX: [-14, 0],
+          duration: 380,
+          ease: 'out(3)',
+        },
+        800
+      );
+      tl.add(
+        rightBracket,
+        {
+          translateX: [14, 0],
+          duration: 380,
+          ease: 'out(3)',
+        },
+        800
+      );
+    }
+
+    // 5. Bottom indicators appear
+    if (footerBar) {
+      tl.add(
+        footerBar,
+        {
+          opacity: [0, 1],
+          duration: 320,
+          ease: 'out(3)',
+        },
+        980
+      );
+    }
+
+    return () => {
+      if (tl && typeof tl.pause === 'function') {
+        tl.pause();
+      }
+    };
+  }, [reducedMotion]);
+
   const handleScrollDown = () => {
+    if (window.innerWidth >= 960) {
+      window.dispatchEvent(new CustomEvent('zuccano:scroll-to-section', { detail: 'company' }));
+      return;
+    }
     const nextSection = document.getElementById('about');
     if (nextSection) {
       nextSection.scrollIntoView({ behavior: 'smooth' });
@@ -13,70 +194,67 @@ export const Hero = () => {
   };
 
   return (
-    <section className="zuccano-hero-root">
-      <div className="hero-inner-container">
-        {/* Main Central Typography */}
-        <motion.div
-          className="hero-headings"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <h1 className="hero-line">
-            Technology for everyone.
-          </h1>
-          <h1 className="hero-line">
-            Built for <span className="nowrap-token">business<span className="dot-red" /></span>
-          </h1>
-        </motion.div>
+    <section
+      ref={heroRef}
+      className="zuccano-hero-root"
+      aria-label="Zuccano Hero"
+    >
+      {/* Responsive Adaptive Pixel Universe Background */}
+      <AdaptivePixelField
+        heroRef={heroRef}
+        reducedMotion={false}
+        onBudgetChange={handleBudgetChange}
+      />
 
-        {/* Subtitle */}
-        <motion.p
-          className="hero-subtitle"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
-        >
-          Products and solutions for businesses and everyday life.
-        </motion.p>
+      {/* Signature Pixel Gate Corner Motion System */}
+      <PixelGate
+        heroRef={heroRef}
+        stepSize={gateConfig.cornerStepSize}
+        visible={gateConfig.showCornerSteps}
+        reducedMotion={false}
+      />
 
-        {/* Dual CTA Buttons Matching Reference Exactly */}
-        <motion.div
-          className="hero-cta-group"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
-        >
-          {/* Black Pill: For Business */}
-          <Link to="/business" className="hero-pill-btn btn-dark">
-            <span>For Business</span>
-            <ArrowUpRight size={18} className="pill-arrow" />
-          </Link>
-
-          {/* White Pill with Outline: For Everyone */}
-          <Link to="/customers" className="hero-pill-btn btn-light">
-            <span>For Everyone</span>
-            <ArrowUpRight size={18} className="pill-arrow" />
-          </Link>
-        </motion.div>
+      {/* Unified Centered Editorial Composition */}
+      <div className="hero-stage">
+        <HeroWordmark reducedMotion={false} />
+        <HeroDescription />
+        <ExploreProductsLink reducedMotion={false} />
       </div>
 
-      {/* Bottom Scroll to Explore Indicator */}
-      <motion.div
-        className="hero-scroll-indicator"
-        onClick={handleScrollDown}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 0.5 }}
-      >
-        <span className="scroll-label">Scroll to explore</span>
-        <motion.div
-          animate={{ y: [0, 5, 0] }}
-          transition={{ repeat: Infinity, duration: 1.8, ease: 'easeInOut' }}
+      {/* Bottom Scroll Control */}
+      <div className="hero-bottom-bar" data-hero-footer-bar>
+        <div aria-hidden="true" />
+
+        <button
+          type="button"
+          className="hero-scroll-btn"
+          onClick={handleScrollDown}
+          aria-label="Scroll to next section"
         >
-          <ArrowDown size={17} className="scroll-arrow-icon" />
-        </motion.div>
-      </motion.div>
+          <span className="hero-mouse-icon" aria-hidden="true">
+            <svg width="20" height="30" viewBox="0 0 20 30" fill="none">
+              <rect
+                x="1"
+                y="1"
+                width="18"
+                height="28"
+                rx="9"
+                stroke="currentColor"
+                strokeWidth="1.6"
+              />
+              <rect
+                x="9"
+                y="7"
+                width="2"
+                height="6"
+                rx="1"
+                fill="currentColor"
+              />
+            </svg>
+          </span>
+          <span className="hero-scroll-text">SCROLL</span>
+        </button>
+      </div>
     </section>
   );
 };

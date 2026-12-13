@@ -1,61 +1,97 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import emblem3D from '../../../assets/zuccano-3d-emblem.png';
+import React, { useState } from 'react';
+import { AboutHeadlineSvg } from './AboutHeadlineSvg';
+import { InterlockingRingsSvg } from './InterlockingRingsSvg';
 import './AboutSection.css';
 
-export const AboutSection = () => {
-  return (
-    <section id="about" className="zuccano-about-section">
-      <div className="container about-container">
-        {/* Left Column: Typography & Core Principles */}
-        <div className="about-content-col">
-          {/* Section Kicker */}
-          <span className="about-kicker">ABOUT ZUCCANO</span>
+export const AboutSection = ({ ringsInteractive = true }) => {
+  const [hoveredRing, setHoveredRing] = useState(null); // 'think' | 'build' | null
 
-          {/* Main 3-line Headline with Red Dots */}
-          <div className="about-headline-wrap">
-            <h2 className="about-heading-line">Different</h2>
-            <h2 className="about-heading-line">
-              ideas<span className="dot-red" />
-            </h2>
-            <h2 className="about-heading-line">
-              Real impact<span className="dot-red" />
-            </h2>
+  const handleScrollNext = () => {
+    if (window.innerWidth >= 960) {
+      window.dispatchEvent(new CustomEvent('zuccano:scroll-to-section', { detail: 'products' }));
+      return;
+    }
+    const nextSection = document.getElementById('products-showcase');
+    if (nextSection) {
+      nextSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  return (
+    <section
+      id="about"
+      className="zuccano-about-section"
+      aria-label="About Zuccano — We make useful things."
+    >
+      {/* Continuous subtle plus-sign background grid */}
+      <div className="about-plus-grid" aria-hidden="true" />
+
+      <div className="about-stage">
+        {/* Left Region (~58%) */}
+        <div className="about-left-col">
+          {/* Eyebrow: ■ 02 / ABOUT ZUCCANO */}
+         
+
+          {/* Two-line Custom Pixel SVG Headline */}
+          <div className="about-headline-wrap" data-about-headline>
+            <AboutHeadlineSvg />
           </div>
 
-          {/* Paragraph Text replacing the 3 pillars */}
-          <div className="about-paragraph-wrap">
+          {/* Supporting Description with Custom Red Pixel Chevron */}
+          <div className="about-desc-row" data-about-desc>
+            <span className="about-pixel-chevron" aria-hidden="true">
+              <svg width="16" height="18" viewBox="0 0 16 18" fill="none" shapeRendering="crispEdges">
+                <rect x="0" y="0" width="4" height="3" fill="currentColor" />
+                <rect x="4" y="3" width="4" height="3" fill="currentColor" />
+                <rect x="8" y="6" width="4" height="3" fill="currentColor" />
+                <rect x="12" y="7.5" width="4" height="3" fill="currentColor" />
+                <rect x="8" y="9" width="4" height="3" fill="currentColor" />
+                <rect x="4" y="12" width="4" height="3" fill="currentColor" />
+                <rect x="0" y="15" width="4" height="3" fill="currentColor" />
+              </svg>
+            </span>
             <p className="about-description-text">
-              Zuccano is a next-generation technology group built on the conviction that everyday tools should feel effortless, while enterprise systems must remain relentlessly powerful. We design intuitive consumer experiences and high-performance business infrastructure that turn bold ideas into lasting reality.
+              Zuccano builds digital products around
+              <br className="about-desc-br" />
+              real problems people face every day.
             </p>
           </div>
         </div>
 
-        {/* Right Column: 3D Sculpture Emblem with Realistic Shadows */}
-        <div className="about-visual-col">
-          <motion.div
-            className="emblem-3d-wrapper"
-            initial={{ opacity: 0, y: 30, scale: 0.96 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          >
-            {/* The 3D Emblem Image */}
-            <motion.img
-              src={emblem3D}
-              alt="Zuccano 3D Monogram Sculpture"
-              className="emblem-3d-img"
-              whileHover={{
-                y: -6,
-                rotateZ: -0.5,
-                transition: { duration: 0.4, ease: 'easeOut' }
-              }}
+        {/* Right Region (~42%): Interlocking Pixel Rings + THINK + BUILD */}
+        <div className="about-right-col">
+          <div className="about-rings-wrap" data-about-rings>
+            <InterlockingRingsSvg
+              interactive={ringsInteractive}
+              onHoverRing={setHoveredRing}
             />
+          </div>
 
-            {/* Extra Ambient Floor Depth Shadow */}
-            <div className="emblem-ground-shadow" />
-          </motion.div>
+          <div className="about-rings-caption" data-about-caption>
+            <span className={`caption-token ${hoveredRing === 'think' ? 'is-emphasized' : hoveredRing === 'build' ? 'is-dimmed' : ''}`}>
+              THINK
+            </span>
+            <span className="caption-plus" aria-hidden="true">+</span>
+            <span className={`caption-token caption-build ${hoveredRing === 'build' ? 'is-emphasized-red' : hoveredRing === 'think' ? 'is-dimmed' : ''}`}>
+              BUILD
+            </span>
+          </div>
         </div>
+      </div>
+
+      {/* Bottom Scroll Control */}
+      <div className="about-bottom-bar" data-about-bottom-bar>
+        <div aria-hidden="true" />
+
+        <button
+          type="button"
+          className="about-scroll-btn"
+          onClick={handleScrollNext}
+          aria-label="Scroll to next section"
+        >
+          <span>SCROLL</span>
+          <span className="about-scroll-arrow" aria-hidden="true">↓</span>
+        </button>
       </div>
     </section>
   );

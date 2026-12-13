@@ -2,6 +2,6 @@
 @import './styles/animations.css';
 
 body {
-  background-color: #ffffff;
-  color: #1a1a1a;
+  background-color: var(--hero-background, #ffffff);
+  color: var(--hero-foreground, #080808);
 }

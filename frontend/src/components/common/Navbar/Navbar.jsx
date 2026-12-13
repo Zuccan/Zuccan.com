@@ -1,18 +1,39 @@
-import React, { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import React, { useState, useEffect, useCallback } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ArrowUpRight } from 'lucide-react';
 import { useNavigation } from '../../../context/NavigationContext';
+import { ThemeToggle } from './ThemeToggle';
 import zuccanoLogo from '../../../assets/Zucaano logo.png';
 import './Navbar.css';
 
+const NAV_ITEMS = [
+  { id: 'company', label: 'Company', to: '/#about', hash: '#about', type: 'hash' },
+  { id: 'products', label: 'Products', to: '/#products-showcase', hash: '#products-showcase', type: 'hash' },
+  { id: 'contact', label: 'Contact', to: '/#contact', hash: '#contact', type: 'hash' },
+];
+
 export const Navbar = () => {
   const [localMenuOpen, setLocalMenuOpen] = useState(false);
+  const [clickedHash, setClickedHash] = useState('');
+  const [scrollActiveSection, setScrollActiveSection] = useState('hero');
   const { mobileMenuOpen, setMobileMenuOpen } = useNavigation();
   const location = useLocation();
+  const navigate = useNavigate();
+
+  const activeHash = location.hash || clickedHash;
+
+  useEffect(() => {
+    const onActiveSection = (e) => {
+      setScrollActiveSection(e.detail || 'hero');
+    };
+    window.addEventListener('zuccano:active-section', onActiveSection);
+    return () => window.removeEventListener('zuccano:active-section', onActiveSection);
+  }, []);
 
   const menuOpen = localMenuOpen || mobileMenuOpen;
-  const toggleMenu = () => {
+
+  const toggleMenu = useCallback(() => {
     if (menuOpen) {
       setLocalMenuOpen(false);
       setMobileMenuOpen(false);
@@ -20,20 +41,31 @@ export const Navbar = () => {
       setLocalMenuOpen(true);
       setMobileMenuOpen(true);
     }
-  };
-  const closeMenu = () => {
+  }, [menuOpen, setMobileMenuOpen]);
+
+  const closeMenu = useCallback(() => {
     setLocalMenuOpen(false);
     setMobileMenuOpen(false);
-  };
+  }, [setMobileMenuOpen]);
 
-  const isCustomLayout = location.pathname.startsWith('/customers') || location.pathname.startsWith('/b2c') || location.pathname.startsWith('/products');
+  const isCustomLayout =
+    location.pathname.startsWith('/customers') ||
+    location.pathname.startsWith('/b2c') ||
+    location.pathname.startsWith('/products');
 
-  // Close menu on route navigation
+  // Close menu on Escape key for keyboard accessibility
   useEffect(() => {
-    closeMenu();
-  }, [location.pathname]);
+    if (!menuOpen) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        closeMenu();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [menuOpen, closeMenu]);
 
-  // Lock background scroll when menu is active
+  // Lock background scroll when mobile menu is active
   useEffect(() => {
     if (menuOpen) {
       document.body.style.overflow = 'hidden';
@@ -45,56 +77,145 @@ export const Navbar = () => {
     };
   }, [menuOpen]);
 
-  const [scrolled, setScrolled] = useState(false);
+  const handleBrandClick = (e) => {
+    closeMenu();
+    const isHome =
+      location.pathname === '/' ||
+      location.pathname === '/home' ||
+      location.pathname === '/corporate-home';
+    if (isHome) {
+      e.preventDefault();
+      if (window.innerWidth >= 960) {
+        window.dispatchEvent(new CustomEvent('zuccano:scroll-to-section', { detail: 'hero' }));
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+  };
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 40);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const handleHashNav = (e, item) => {
+    if (item.type !== 'hash') return;
+    e.preventDefault();
+    closeMenu();
+    setClickedHash(item.hash);
+    if (location.pathname === '/' || location.pathname === '/home' || location.pathname === '/corporate-home') {
+      if (window.innerWidth >= 960) {
+        window.dispatchEvent(new CustomEvent('zuccano:scroll-to-section', { detail: item.id }));
+        return;
+      }
+      const target = document.getElementById(item.hash.replace('#', ''));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    } else {
+      navigate(item.to);
+    }
+  };
+
+  const isItemActive = (item) => {
+    const isHome =
+      location.pathname === '/' ||
+      location.pathname === '/home' ||
+      location.pathname === '/corporate-home';
+    if (isHome) {
+      return scrollActiveSection === item.id;
+    }
+    if (item.id === 'products') {
+      return (
+        location.pathname.startsWith('/products') ||
+        location.pathname.startsWith('/customers') ||
+        location.pathname.startsWith('/b2c')
+      );
+    }
+    return activeHash === item.hash;
+  };
 
   return (
     <>
       {!isCustomLayout && (
-        <header className={`zuccano-header ${scrolled ? 'header-scrolled' : ''}`}>
-          <div className="header-container">
-            {/* Logo & Brand Name */}
-            <Link to="/" className="header-brand" aria-label="Zuccano Home">
-              <img
-                src={zuccanoLogo}
-                alt="Zuccano Emblem"
-                className="header-logo-img"
-              />
-              <span className="header-brand-name">Zuccano</span>
-            </Link>
+        <header className="zuccano-header" data-hero-nav>
+          <div className="header-inner">
+            <div className="header-container">
+              {/* Official Logo & Brand Name */}
+              <Link to="/" onClick={handleBrandClick} className="header-brand" aria-label="Zuccano Home">
+                <img
+                  src={zuccanoLogo}
+                  alt="Zuccano Logo"
+                  className="header-logo-img"
+                />
+                <span className="header-brand-name">Zuccano</span>
+              </Link>
 
-            {/* Minimalist Circular Black Menu Button */}
-            <button
-              className={`header-menu-btn ${menuOpen ? 'menu-active' : ''}`}
-              onClick={toggleMenu}
-              aria-label={menuOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
-            >
-              <div className="hamburger-lines">
-                <span className="line line-top" />
-                <span className="line line-mid" />
-                <span className="line line-bot" />
+              {/* Desktop Navigation + Pixel Theme Toggle */}
+              <div className="header-right-group">
+                <nav className="header-desktop-nav" aria-label="Primary Navigation">
+                  {NAV_ITEMS.map((item) => {
+                    const active = isItemActive(item);
+                    if (item.type === 'hash') {
+                      return (
+                        <a
+                          key={item.id}
+                          href={item.to}
+                          onClick={(e) => handleHashNav(e, item)}
+                          className={`header-nav-link ${active ? 'is-active' : ''}`}
+                          aria-current={active ? 'page' : undefined}
+                        >
+                          <span className="nav-indicator-square" aria-hidden="true" />
+                          <span>{item.label}</span>
+                        </a>
+                      );
+                    }
+                    return (
+                      <Link
+                        key={item.id}
+                        to={item.to}
+                        className={`header-nav-link ${active ? 'is-active' : ''}`}
+                        aria-current={active ? 'page' : undefined}
+                      >
+                        <span className="nav-indicator-square" aria-hidden="true" />
+                        <span>{item.label}</span>
+                      </Link>
+                    );
+                  })}
+                </nav>
+
+                <ThemeToggle />
+
+                {/* Mobile Navigation Trigger */}
+                <button
+                  type="button"
+                  className={`header-menu-btn ${menuOpen ? 'menu-active' : ''}`}
+                  onClick={toggleMenu}
+                  aria-label={menuOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
+                  aria-expanded={menuOpen}
+                  aria-controls="zuccano-mobile-drawer"
+                >
+                  <div className="hamburger-lines" aria-hidden="true">
+                    <span className="line line-top" />
+                    <span className="line line-mid" />
+                    <span className="line line-bot" />
+                  </div>
+                </button>
               </div>
-            </button>
+            </div>
+            <div className="header-divider" aria-hidden="true" />
           </div>
         </header>
       )}
 
-      {/* Full-Screen Minimalist Navigation Drawer */}
+      {/* Full-Screen Accessible Mobile Navigation Drawer */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
+            id="zuccano-mobile-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site Navigation"
             className="menu-overlay"
-            initial={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className="menu-overlay-header">
               <Link to="/" className="header-brand" onClick={closeMenu}>
@@ -102,88 +223,44 @@ export const Navbar = () => {
                 <span className="header-brand-name">Zuccano</span>
               </Link>
               <button
+                type="button"
                 className="header-menu-btn close-btn"
                 onClick={closeMenu}
-                aria-label="Close menu"
+                aria-label="Close navigation menu"
               >
-                <X size={22} color="#ffffff" />
+                <X size={20} color="#ffffff" />
               </button>
             </div>
 
             <div className="menu-overlay-content">
-              <nav className="menu-nav-links">
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.1 }}
+              <nav className="menu-nav-links" aria-label="Mobile Navigation">
+                <Link to="/" className="menu-nav-item" onClick={closeMenu}>
+                  <span>Home</span>
+                  <ArrowUpRight size={24} className="menu-nav-arrow" />
+                </Link>
+                <Link to="/products" className="menu-nav-item" onClick={closeMenu}>
+                  <span>Products</span>
+                  <ArrowUpRight size={24} className="menu-nav-arrow" />
+                </Link>
+                <a
+                  href="/#about"
+                  className="menu-nav-item"
+                  onClick={(e) => handleHashNav(e, NAV_ITEMS[1])}
                 >
-                  <Link to="/" className="menu-nav-item" onClick={() => setMenuOpen(false)}>
-                    <span>Group Overview</span>
-                    <ArrowUpRight size={24} className="menu-nav-arrow" />
-                  </Link>
-                </motion.div>
-
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.15 }}
-                >
-                  <Link to="/business" className="menu-nav-item" onClick={() => setMenuOpen(false)}>
-                    <span>For Business</span>
-                    <ArrowUpRight size={24} className="menu-nav-arrow" />
-                  </Link>
-                </motion.div>
-
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.2 }}
-                >
-                  <Link to="/customers" className="menu-nav-item" onClick={() => setMenuOpen(false)}>
-                    <span>For Everyone</span>
-                    <ArrowUpRight size={24} className="menu-nav-arrow" />
-                  </Link>
-                </motion.div>
-
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.25 }}
-                >
-                  <a href="/#ecosystem" className="menu-nav-item" onClick={() => setMenuOpen(false)}>
-                    <span>Ecosystem Solutions</span>
-                    <ArrowUpRight size={24} className="menu-nav-arrow" />
-                  </a>
-                </motion.div>
-
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.3 }}
-                >
-                  <a href="/#about" className="menu-nav-item" onClick={() => setMenuOpen(false)}>
-                    <span>About Company</span>
-                    <ArrowUpRight size={24} className="menu-nav-arrow" />
-                  </a>
-                </motion.div>
+                  <span>Company</span>
+                  <ArrowUpRight size={24} className="menu-nav-arrow" />
+                </a>
+                <Link to="/business" className="menu-nav-item" onClick={closeMenu}>
+                  <span>Contact</span>
+                  <ArrowUpRight size={24} className="menu-nav-arrow" />
+                </Link>
               </nav>
 
               <div className="menu-overlay-footer">
                 <div className="menu-footer-contact">
-                  <span className="footer-label">Corporate Office</span>
-                  <p>Zuccano Group Inc.</p>
+                  <span className="footer-label">Zuccano</span>
+                  <p>Independent digital product company.</p>
                   <p>contact@zuccano.com</p>
-                </div>
-                <div className="menu-footer-portals">
-                  <span className="footer-label">Direct Portals</span>
-                  <div className="portal-buttons-wrap">
-                    <Link to="/business" className="mini-pill-btn dark" onClick={() => setMenuOpen(false)}>
-                      For Business ↗
-                    </Link>
-                    <Link to="/customers" className="mini-pill-btn light" onClick={() => setMenuOpen(false)}>
-                      For Everyone ↗
-                    </Link>
-                  </div>
                 </div>
               </div>
             </div>

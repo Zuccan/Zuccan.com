@@ -93,3 +93,4 @@ export async function saveFounderAgreementToSupabase(record) {
 }
 
 export default supabase;
+

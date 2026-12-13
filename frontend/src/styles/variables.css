@@ -14,9 +14,24 @@
   --text-light: #9ca3af;
   --text-on-dark: #ffffff;
 
-  /* Signature Accent Dot */
-  --accent-red: #ff2222;
+  /* Primary Brand Red (Pure #FF0000 — consistent across Light & Dark themes) */
+  --brand-red: #FF0000;
+  --accent-red: var(--brand-red);
   --accent-primary: #000000;
+
+  /* Pixel-Driven Editorial Hero Tokens — Light Theme (Default) */
+  --hero-background: #ffffff;
+  --hero-foreground: #080808;
+  --hero-accent: var(--brand-red);
+  --hero-grid: rgba(0, 0, 0, 0.09);
+  --hero-outline: #080808;
+  --hero-muted: #a3a3a3;
+  --zuccano-background: var(--hero-background);
+  --zuccano-foreground: var(--hero-foreground);
+  --zuccano-accent: var(--hero-accent);
+  --zuccano-divider: var(--hero-outline);
+  --font-editorial-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --pixel-unit: 8px;
 
   /* Borders & Dividers */
   --border-light: #e5e7eb;
@@ -45,4 +60,18 @@
   --space-lg: 2.5rem;
   --space-xl: 4rem;
   --space-2xl: 7rem;
+}
+
+/* Dark Theme Hero & Navbar Tokens */
+[data-theme='dark'] {
+  --hero-background: #080808;
+  --hero-foreground: #ffffff;
+  --hero-accent: var(--brand-red);
+  --hero-grid: rgba(255, 255, 255, 0.10);
+  --hero-outline: #ffffff;
+  --hero-muted: #646464;
+  --zuccano-background: var(--hero-background);
+  --zuccano-foreground: var(--hero-foreground);
+  --zuccano-accent: var(--hero-accent);
+  --zuccano-divider: var(--hero-outline);
 }

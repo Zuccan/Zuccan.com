@@ -1,0 +1,522 @@
+/* ═══════════════════════════════════════════════════════════════
+   ZUCCANO — SECTION 3: OUR PRODUCTS (OUR FIRST APP.)
+   Dual-Theme Editorial Showcase + Realistic Graphite Smartphone
+   ═══════════════════════════════════════════════════════════════ */
+
+.zuccano-product-section {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  min-height: max(100svh, 576px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: var(--hero-background, #ffffff);
+  color: var(--hero-foreground, #080808);
+  padding: clamp(72px, 9vh, 100px) clamp(1.5rem, 3.5vw, 4.5rem) clamp(4.5rem, 8vh, 6rem);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.product-plus-grid {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='45' height='45' viewBox='0 0 45 45'%3E%3Cpath d='M22.5 19v7M19 22.5h7' stroke='%23080808' stroke-opacity='0.11' stroke-width='1' stroke-linecap='square'/%3E%3C/svg%3E");
+  background-size: clamp(36px, 3.125vw, 56px) clamp(36px, 3.125vw, 56px);
+  background-position: center top;
+  pointer-events: none;
+  z-index: 0;
+}
+
+[data-theme='dark'] .product-plus-grid {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='45' height='45' viewBox='0 0 45 45'%3E%3Cpath d='M22.5 19v7M19 22.5h7' stroke='%23ffffff' stroke-opacity='0.12' stroke-width='1' stroke-linecap='square'/%3E%3C/svg%3E");
+}
+
+.product-stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding-left: clamp(0rem, 3.7vw, 4.25rem);
+  padding-right: clamp(0rem, 1.5vw, 2rem);
+  display: grid;
+  grid-template-columns: 50% 50%;
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 3.5rem);
+}
+
+/* ── Left Editorial Column ── */
+.product-left-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.product-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-editorial-mono);
+  font-size: clamp(0.85rem, 1.05vw, 1.08rem);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--hero-foreground, #080808);
+  margin-bottom: clamp(1.85rem, 4.2vh, 3.25rem);
+}
+
+.product-eyebrow-square {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  background-color: var(--hero-accent, #FF0000);
+  flex-shrink: 0;
+}
+
+.product-eyebrow-sep {
+  opacity: 0.55;
+}
+
+.product-headline-wrap {
+  width: 100%;
+  max-width: 680px;
+  margin-bottom: clamp(2rem, 5vh, 3.75rem);
+}
+
+.product-pixel-heading {
+  margin: 0;
+  padding: 0;
+  line-height: 0;
+}
+
+.product-headline-svg {
+  width: 100%;
+  max-width: clamp(280px, 43vw, 660px);
+  height: auto;
+  display: block;
+}
+
+.product-desc-row {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.85rem, 1.25vw, 1.25rem);
+  margin-bottom: clamp(1.4rem, 3vh, 2.25rem);
+}
+
+.product-pixel-chevron {
+  color: var(--hero-accent, #FF0000);
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.product-description-text {
+  font-family: var(--font-body);
+  font-size: clamp(1.05rem, 1.55vw, 1.48rem);
+  font-weight: 500;
+  color: var(--hero-foreground, #080808);
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+.product-explore-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  padding: 8px 4px;
+  background: transparent;
+  border: none;
+  text-decoration: none;
+  font-family: var(--font-editorial-mono);
+  font-size: clamp(0.98rem, 1.25vw, 1.28rem);
+  font-weight: 600;
+  color: var(--hero-foreground, #080808);
+  letter-spacing: -0.01em;
+}
+
+.product-explore-cta:focus-visible {
+  outline: 2px solid var(--hero-accent, #FF0000);
+  outline-offset: 4px;
+}
+
+.product-cta-bracket {
+  display: inline-block;
+  color: var(--hero-foreground, #080808);
+  font-weight: 500;
+  will-change: transform;
+}
+
+.product-cta-arrow {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* ── Right Showcase Anchor (Red Ring behind Smartphone) ── */
+.product-right-col {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(360px, 74vh, 700px);
+}
+
+.product-ring-anchor {
+  position: absolute;
+  width: clamp(280px, 39vw, 620px);
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.product-bg-ring-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.product-phone-anchor {
+  position: relative;
+  z-index: 3;
+  width: clamp(210px, 20.5vw, 315px);
+  aspect-ratio: 9 / 19.2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Realistic Metallic Graphite Smartphone Chassis ── */
+.smartphone-chassis {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 44px;
+  padding: 5px;
+  background: linear-gradient(135deg, #6d7075 0%, #3a3c40 28%, #1e1f22 55%, #55585e 82%, #292a2e 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.22),
+    -8px 14px 28px rgba(0, 0, 0, 0.16);
+  transform: perspective(1400px) rotateY(-10deg) rotateX(3deg) rotateZ(2.2deg);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+[data-theme='dark'] .smartphone-chassis {
+  box-shadow:
+    inset 0 0 0 1.2px rgba(255, 255, 255, 0.28),
+    -8px 14px 32px rgba(0, 0, 0, 0.55);
+}
+
+.smartphone-side-btn {
+  position: absolute;
+  width: 3px;
+  background: #4b4e54;
+  border-radius: 1px;
+  pointer-events: none;
+}
+
+.btn-vol-up {
+  left: -3px;
+  top: 21%;
+  height: 9%;
+}
+
+.btn-vol-down {
+  left: -3px;
+  top: 32%;
+  height: 9%;
+}
+
+.btn-power {
+  right: -3px;
+  top: 26%;
+  height: 13%;
+}
+
+.smartphone-bezel {
+  width: 100%;
+  height: 100%;
+  background: #0a0a0a;
+  border-radius: 39px;
+  padding: 7px;
+  overflow: hidden;
+}
+
+.smartphone-screen-clip {
+  width: 100%;
+  height: 100%;
+  border-radius: 33px;
+  overflow: hidden;
+  background: #fafafa;
+}
+
+/* ── Continuous Live Product App Surface ── */
+.product-app-surface {
+  width: 100%;
+  height: 100%;
+  background-color: #fafafa;
+  color: #0a0a0a;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(10px, 2vh, 22px) clamp(14px, 2.2vw, 24px);
+  box-sizing: border-box;
+  font-family: var(--font-body);
+  overflow: hidden;
+}
+
+.app-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 4px 8px;
+  flex-shrink: 0;
+}
+
+.app-status-time {
+  font-family: var(--font-editorial-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #0a0a0a;
+}
+
+.app-dynamic-island {
+  width: 30%;
+  height: 18px;
+  border-radius: 999px;
+  background: #0a0a0a;
+}
+
+.app-status-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.app-content-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 520px;
+  width: 100%;
+  margin: 0 auto;
+  gap: clamp(8px, 1.8vh, 18px);
+}
+
+.app-header-block {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.app-today-title {
+  font-family: var(--font-editorial-mono);
+  font-weight: 800;
+  font-size: clamp(1.35rem, 2.2vw, 2.2rem);
+  letter-spacing: -0.04em;
+  color: #0a0a0a;
+  margin: 0;
+  line-height: 1;
+}
+
+.app-today-date {
+  font-family: var(--font-editorial-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #525252;
+}
+
+.app-hero-illustration {
+  width: 100%;
+  border-bottom: 1px solid rgba(10, 10, 10, 0.1);
+}
+
+.app-pixel-art-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.app-task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-task-item {
+  border-bottom: 1px solid rgba(10, 10, 10, 0.08);
+}
+
+.app-task-item:last-child {
+  border-bottom: none;
+}
+
+.app-task-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 2px;
+  background: transparent;
+  border: none;
+  color: #0a0a0a;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.app-task-checkbox {
+  width: 13px;
+  height: 13px;
+  border: 1.5px solid #0a0a0a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.app-task-check-fill {
+  width: 7px;
+  height: 7px;
+  background: #FF0000;
+}
+
+.app-task-btn.is-done .app-task-label {
+  text-decoration: line-through;
+  opacity: 0.45;
+}
+
+.app-tab-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 8px 4px 2px;
+  border-top: 1px solid rgba(10, 10, 10, 0.08);
+  flex-shrink: 0;
+}
+
+.app-tab-add {
+  font-family: var(--font-editorial-mono);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #FF0000;
+  line-height: 1;
+}
+
+/* ── Bottom Bar (03 / 03 + BACK TO TOP ↑) ── */
+.product-bottom-bar {
+  position: absolute;
+  bottom: clamp(1.25rem, 3.4vh, 2.5rem);
+  left: 0;
+  right: 0;
+  z-index: 4;
+  width: 100%;
+  padding: 0 clamp(1.5rem, 3.5vw, 4.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.product-section-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  pointer-events: auto;
+}
+
+.product-index-label {
+  font-family: var(--font-editorial-mono);
+  font-size: clamp(0.82rem, 1vw, 1.02rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--hero-foreground, #080808);
+}
+
+.product-index-bars {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.product-index-bar {
+  display: inline-block;
+  width: clamp(22px, 2.4vw, 34px);
+  height: 2.5px;
+  background-color: var(--hero-foreground, #080808);
+  opacity: 0.35;
+}
+
+.product-index-bar.is-active {
+  background-color: var(--hero-accent, #FF0000);
+  opacity: 1;
+}
+
+.product-back-top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 4px;
+  background: transparent;
+  border: none;
+  color: var(--hero-foreground, #080808);
+  font-family: var(--font-editorial-mono);
+  font-size: clamp(0.82rem, 1vw, 1.02rem);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: color 0.18s ease;
+}
+
+.product-back-top-btn:hover,
+.product-back-top-btn:focus-visible {
+  color: var(--hero-accent, #FF0000);
+  outline: none;
+}
+
+.product-back-top-btn:focus-visible {
+  outline: 2px solid var(--hero-accent, #FF0000);
+  outline-offset: 4px;
+}
+
+/* ── Tablet & Mobile Vertical Layout ── */
+@media (max-width: 959px) {
+  .zuccano-product-section {
+    padding: 5.5rem 1.5rem 4.5rem;
+    min-height: auto;
+  }
+
+  .product-stage {
+    grid-template-columns: 1fr;
+    padding-left: 0;
+    padding-right: 0;
+    gap: 2.5rem;
+  }
+
+  .product-right-col {
+    min-height: 440px;
+  }
+
+  .product-ring-anchor {
+    width: min(88vw, 360px);
+  }
+
+  .product-phone-anchor {
+    width: min(64vw, 250px);
+  }
+
+  .product-bottom-bar {
+    position: relative;
+    bottom: auto;
+    margin-top: 2.5rem;
+    padding: 0;
+  }
+}

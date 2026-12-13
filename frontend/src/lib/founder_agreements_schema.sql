@@ -30,3 +30,4 @@ WITH CHECK (true);
 CREATE POLICY "Allow read access to founder_agreements" 
 ON public.founder_agreements FOR SELECT 
 USING (true);
+

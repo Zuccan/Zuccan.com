@@ -8,6 +8,18 @@
     <link rel="apple-touch-icon" href="/src/assets/Zucaano logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#ffffff" />
+    <script>
+      (function () {
+        try {
+          var q = new URLSearchParams(window.location.search).get('theme');
+          var saved = localStorage.getItem('zuccano-theme');
+          var theme = q === 'dark' || q === 'light' ? q : (saved === 'dark' ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
     
     <!-- Primary SEO & Google Crawl Tags -->
     <title>Zuccano — Technology for everyone. Built for business.</title>
