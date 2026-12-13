@@ -4,10 +4,12 @@ import { Navbar } from '../components/common/Navbar/Navbar';
 import { Footer } from '../components/common/Footer/Footer';
 import { MobileRestrictionOverlay } from '../components/common/MobileRestrictionOverlay/MobileRestrictionOverlay';
 import { useLocomotive } from '../hooks/useLocomotive';
+import { useAutoFullscreen } from '../hooks/useAutoFullscreen';
 
 export const MainLayout = () => {
-  // Initialize smooth scroll engine (Locomotive / Lenis)
+  // Initialize smooth scroll engine (Locomotive / Lenis) & auto-fullscreen
   useLocomotive();
+  useAutoFullscreen();
   const location = useLocation();
   const isHomeRoute =
     location.pathname === '/' ||
