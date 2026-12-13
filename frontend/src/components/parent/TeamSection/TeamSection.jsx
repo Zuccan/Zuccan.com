@@ -11,12 +11,6 @@ const TEAM = [
   },
   {
     num: '02',
-    name: 'Kavana G Aridhiya',
-    role: 'Chief Marketing Officer',
-    img: '/team-sara.jpg',
-  },
-  {
-    num: '03',
     name: 'Kumar MS',
     role: 'COO (Chief Operating Officer) ',
     img: '/team-sameer.jpg',
